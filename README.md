@@ -155,6 +155,9 @@ coval test-sets create \
   --type SCENARIO \
   --tags regression,voice
 
+# Set shared instructions prepended to every test case prompt; --prompt "" clears them
+coval test-sets update <test_set_id> --prompt "You are calling about a late delivery."
+
 # Change an agent's identity and routing fields
 coval agents update <agent_id> \
   --customer-agent-id crm-42 \

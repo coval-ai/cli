@@ -11,6 +11,9 @@ pub struct TestSet {
     pub display_name: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// Instructions prepended to each test case prompt in the simulator system prompt.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prompt: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub test_set_type: Option<String>,
     #[serde(default)]
@@ -40,6 +43,8 @@ pub struct CreateTestSetRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub prompt: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub test_set_type: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub test_set_metadata: Option<serde_json::Value>,
@@ -58,6 +63,13 @@ pub struct UpdateTestSetRequest {
     pub slug: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// Omitted leaves the prompt unchanged; null or an empty string clears it.
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub prompt: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub test_set_type: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
