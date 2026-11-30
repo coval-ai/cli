@@ -22,14 +22,14 @@ and update `reviewed_at`.
 | First-class CLI operations | 131 |
 | Reviewed gaps | 77 |
 | Client operations | 155 |
-| Published request fields on covered operations | 477 |
-| Request fields modeled by the CLI | 476 |
+| Published request fields on covered operations | 479 |
+| Request fields modeled by the CLI | 478 |
 | Reviewed request-field gaps | 1 |
 | Published header and query parameters on covered operations | 197 |
 | Parameters the CLI can send | 144 |
 | Reviewed parameter gaps | 53 |
 | Reviewed gaps overdue for re-review | 0 |
-| Earliest re-review deadline | 2026-11-27 |
+| Earliest re-review deadline | 2026-12-30 |
 
 Catalog: https://api.coval.dev/v1/openapi
 

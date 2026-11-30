@@ -30,6 +30,12 @@ pub struct TestSet {
 pub struct CreateTestSetRequest {
     #[serde(
         default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub prompt: Option<Option<String>>,
+    #[serde(
+        default,
         deserialize_with = "super::non_nullable_option",
         skip_serializing_if = "Option::is_none"
     )]
@@ -52,6 +58,12 @@ pub struct CreateTestSetRequest {
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct UpdateTestSetRequest {
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub prompt: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub display_name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
