@@ -7031,6 +7031,91 @@ async fn test_test_sets_update_preserves_parameters() {
 }
 
 #[tokio::test]
+async fn test_test_sets_create_prompt_flag_overrides_json_file() {
+    let mock_server = MockServer::start().await;
+    let capture = BodyCapture::default();
+    let mut response = test_set_patch_response();
+    response["test_set"]["prompt"] = json!("Use a calm tone");
+    Mock::given(method("POST"))
+        .and(path("/v1/test-sets"))
+        .and(header("X-API-Key", "test_key"))
+        .and(capture.clone())
+        .respond_with(ResponseTemplate::new(201).set_body_json(response))
+        .expect(3)
+        .mount(&mock_server)
+        .await;
+
+    let temp = tempfile::tempdir().unwrap();
+    let input = temp.path().join("test-set.json");
+    std::fs::write(
+        &input,
+        r#"{"display_name":"Regression","prompt":"From file"}"#,
+    )
+    .unwrap();
+
+    let result = stdout_json(
+        coval_with_api(&mock_server)
+            .args(["--format", "json", "test-sets", "create", "--input-json"])
+            .arg(format!("@{}", input.display()))
+            .args(["--prompt", "Use a calm tone"])
+            .assert()
+            .success(),
+    );
+    assert_eq!(
+        capture.take(),
+        json!({"display_name": "Regression", "prompt": "Use a calm tone"})
+    );
+    assert_eq!(result["prompt"], "Use a calm tone");
+
+    for input in [
+        json!({"display_name": "Regression", "prompt": null}),
+        json!({"display_name": "Regression"}),
+    ] {
+        coval_with_api(&mock_server)
+            .args(["test-sets", "create", "--input-json"])
+            .arg(input.to_string())
+            .assert()
+            .success();
+        assert_eq!(capture.take(), input);
+    }
+}
+
+#[tokio::test]
+async fn test_test_sets_update_preserves_omitted_null_and_empty_prompts() {
+    let mock_server = MockServer::start().await;
+    let capture = BodyCapture::default();
+    let mut response = test_set_patch_response();
+    response["test_set"]["prompt"] = Value::Null;
+    Mock::given(method("PATCH"))
+        .and(path("/v1/test-sets/ts123"))
+        .and(header("X-API-Key", "test_key"))
+        .and(capture.clone())
+        .respond_with(ResponseTemplate::new(200).set_body_json(response))
+        .expect(3)
+        .mount(&mock_server)
+        .await;
+
+    for (args, expected) in [
+        (["--name", "Updated"], json!({"display_name": "Updated"})),
+        (
+            ["--input-json", r#"{"prompt":null}"#],
+            json!({"prompt": null}),
+        ),
+        (["--prompt", ""], json!({"prompt": ""})),
+    ] {
+        let result = stdout_json(
+            coval_with_api(&mock_server)
+                .args(["--format", "json", "test-sets", "update", "ts123"])
+                .args(args)
+                .assert()
+                .success(),
+        );
+        assert_eq!(capture.take(), expected);
+        assert_eq!(result.get("prompt"), Some(&Value::Null));
+    }
+}
+
+#[tokio::test]
 async fn test_reports_create_compare_by_test_case() {
     let mock_server = MockServer::start().await;
 

@@ -64,6 +64,11 @@ pub struct CreateArgs {
     /// Human-readable description
     #[arg(long)]
     description: Option<String>,
+    #[arg(
+        long,
+        help = "Shared simulation instructions; an empty value leaves them unset"
+    )]
+    prompt: Option<String>,
     /// Test set type (e.g. DEFAULT, SCENARIO, TRANSCRIPT, WORKFLOW)
     #[arg(long)]
     r#type: Option<String>,
@@ -86,6 +91,11 @@ pub struct UpdateArgs {
     /// Human-readable description
     #[arg(long)]
     description: Option<String>,
+    #[arg(
+        long,
+        help = "Shared simulation instructions; an empty value clears them"
+    )]
+    prompt: Option<String>,
     /// Comma-separated tag names; pass an empty value to clear all tags
     #[arg(long, value_delimiter = ',')]
     tags: Option<Vec<String>>,
@@ -142,6 +152,7 @@ pub async fn execute(
             input_json::insert(&mut input, "display_name", args.name)?;
             input_json::insert(&mut input, "slug", args.slug)?;
             input_json::insert(&mut input, "description", args.description)?;
+            input_json::insert(&mut input, "prompt", args.prompt)?;
             input_json::insert(&mut input, "test_set_type", args.r#type)?;
             input_json::insert(&mut input, "tags", args.tags)?;
             let req: CreateTestSetRequest = input_json::finish(input)?;
@@ -159,6 +170,7 @@ pub async fn execute(
             input_json::insert(&mut input, "display_name", args.name)?;
             input_json::insert(&mut input, "slug", args.slug)?;
             input_json::insert(&mut input, "description", args.description)?;
+            input_json::insert(&mut input, "prompt", args.prompt)?;
             input_json::insert(&mut input, "tags", args.tags)?;
             let req: UpdateTestSetRequest = input_json::finish(input)?;
             let test_set = client.test_sets().update(&args.test_set_id, req).await?;
