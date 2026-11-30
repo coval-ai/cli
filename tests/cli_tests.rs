@@ -3720,6 +3720,116 @@ async fn test_test_sets_update_forwards_tags() {
 }
 
 #[tokio::test]
+async fn test_test_sets_create_forwards_prompt() {
+    let mock_server = MockServer::start().await;
+    let capture = BodyCapture::default();
+
+    Mock::given(method("POST"))
+        .and(path("/v1/test-sets"))
+        .and(header("X-API-Key", "test_key"))
+        .and(capture.clone())
+        .respond_with(ResponseTemplate::new(200).set_body_json(test_set_patch_response()))
+        .mount(&mock_server)
+        .await;
+
+    coval()
+        .arg("--api-key")
+        .arg("test_key")
+        .arg("--api-url")
+        .arg(mock_server.uri())
+        .arg("test-sets")
+        .arg("create")
+        .arg("--name")
+        .arg("Tagged")
+        .arg("--prompt")
+        .arg("Speak slowly.")
+        .assert()
+        .success();
+
+    assert_eq!(capture.take()["prompt"], "Speak slowly.");
+}
+
+#[tokio::test]
+async fn test_test_sets_update_prompt_set_clear_and_omit() {
+    for (args, expected) in [
+        (
+            vec!["--prompt", "Speak slowly."],
+            Some(json!("Speak slowly.")),
+        ),
+        (vec!["--prompt", ""], Some(json!(""))),
+        (
+            vec!["--input-json", r#"{"prompt":null}"#],
+            Some(Value::Null),
+        ),
+        (vec!["--name", "Renamed"], None),
+    ] {
+        let mock_server = MockServer::start().await;
+        let capture = BodyCapture::default();
+
+        Mock::given(method("PATCH"))
+            .and(path("/v1/test-sets/ts123"))
+            .and(header("X-API-Key", "test_key"))
+            .and(capture.clone())
+            .respond_with(ResponseTemplate::new(200).set_body_json(test_set_patch_response()))
+            .mount(&mock_server)
+            .await;
+
+        coval()
+            .arg("--api-key")
+            .arg("test_key")
+            .arg("--api-url")
+            .arg(mock_server.uri())
+            .arg("test-sets")
+            .arg("update")
+            .arg("ts123")
+            .args(&args)
+            .assert()
+            .success();
+
+        let body = capture.take();
+        assert_eq!(body.get("prompt").cloned(), expected, "args: {args:?}");
+    }
+}
+
+#[tokio::test]
+async fn test_test_sets_get_returns_prompt() {
+    let mock_server = MockServer::start().await;
+
+    Mock::given(method("GET"))
+        .and(path("/v1/test-sets/ts123"))
+        .and(header("X-API-Key", "test_key"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
+            "test_set": {
+                "name": "testSets/ts123",
+                "id": "ts123",
+                "slug": "tagged",
+                "display_name": "Tagged",
+                "prompt": "Speak slowly.",
+                "create_time": "2026-09-02T10:30:00Z"
+            }
+        })))
+        .mount(&mock_server)
+        .await;
+
+    let value = stdout_json(
+        coval()
+            .arg("--api-key")
+            .arg("test_key")
+            .arg("--api-url")
+            .arg(mock_server.uri())
+            .arg("--format")
+            .arg("json")
+            .arg("test-sets")
+            .arg("get")
+            .arg("ts123")
+            .assert()
+            .success(),
+    );
+
+    assert_eq!(value["prompt"], "Speak slowly.");
+}
+
+#[tokio::test]
 async fn test_run_templates_update_forwards_tags() {
     let mock_server = MockServer::start().await;
     let capture = BodyCapture::default();
