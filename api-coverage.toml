@@ -11,12 +11,12 @@
 
 [snapshot]
 catalog_url = "https://api.coval.dev/v1/openapi"
-reviewed_at = "2026-11-16"
-published_operations = 199
+reviewed_at = "2026-12-07"
+published_operations = 208
 cli_supported_operations = 131
-published_request_fields = 477
-cli_modeled_request_fields = 476
-published_parameters = 196
+published_request_fields = 481
+cli_modeled_request_fields = 478
+published_parameters = 197
 cli_supported_parameters = 144
 
 [gap_review]
@@ -134,17 +134,17 @@ reason = "Retained legacy alias for the published POST /alerts/{alert_id}/test-e
 [[known_gap]]
 operation = "GET /agents/{agent_id}/versions"
 reason = "Agent version history remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /agents/{agent_id}/versions/{version_id}/revert"
 reason = "Agent version rollback remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /agents/{agent_id}/duplicate"
 reason = "Agent duplication remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 # Alerts is the canonical published surface after coval-ai/backend#6368. The
 # behaviour is already reachable from the CLI today via `coval monitors`, which
@@ -157,127 +157,127 @@ reviewed_at = "2026-07-30"
 [[known_gap]]
 operation = "GET /alerts"
 reason = "Served today by `coval monitors list` through the retained /v1/monitors alias; a first-class `coval alerts` surface is a follow-up."
-reviewed_at = "2026-08-05"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /alerts"
 reason = "Served today by `coval monitors create` through the retained /v1/monitors alias; a first-class `coval alerts` surface is a follow-up."
-reviewed_at = "2026-08-05"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /alerts/{alert_id}"
 reason = "Served today by `coval monitors get` through the retained /v1/monitors alias; a first-class `coval alerts` surface is a follow-up."
-reviewed_at = "2026-08-05"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "PATCH /alerts/{alert_id}"
 reason = "Served today by `coval monitors update` through the retained /v1/monitors alias; a first-class `coval alerts` surface is a follow-up."
-reviewed_at = "2026-08-05"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "DELETE /alerts/{alert_id}"
 reason = "Served today by `coval monitors delete` through the retained /v1/monitors alias; a first-class `coval alerts` surface is a follow-up."
-reviewed_at = "2026-08-05"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /alerts/{alert_id}/events"
 reason = "Served today by `coval monitors events` through the retained /v1/monitors alias; a first-class `coval alerts` surface is a follow-up."
-reviewed_at = "2026-08-05"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /alerts/{alert_id}/test-evaluate"
 reason = "Served today by `coval monitors test-evaluate` through the retained /v1/monitors alias; a first-class `coval alerts` surface is a follow-up."
-reviewed_at = "2026-08-05"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /audio:upload"
 reason = "Generic audio upload has not yet been given a CLI file-upload workflow."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /metrics/flows"
 reason = "Metric-flow resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /metrics/flows"
 reason = "Metric-flow resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "PATCH /metrics/flows/{flow_id}"
 reason = "Metric-flow resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "DELETE /metrics/flows/{flow_id}"
 reason = "Metric-flow resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /metrics/recently-deleted"
 reason = "Metric restore discovery remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /metrics/{metric_id}/restore"
 reason = "Metric restore remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /metrics/sql-schema"
 reason = "SQL metric authoring helpers remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /metrics/sql:test"
 reason = "SQL metric authoring helpers remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /metrics/tags"
 reason = "Metric tag-value discovery remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /metrics/template-variables"
 reason = "Metric template-variable discovery remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /metrics/outputs:batchGet"
 reason = "Batch metric-output reads remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /metrics/{metric_id}/baselines/{baseline_id}/history"
 reason = "Metric baseline history remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /metrics/{metric_id}/versions/{version_id}/revert"
 reason = "Metric version rollback remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /organization/conversation-metrics"
 reason = "Organization monitoring configuration remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "PATCH /organization/conversation-metrics"
 reason = "Organization monitoring configuration remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /organization/monitoring-metrics"
 reason = "Organization monitoring configuration remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "PATCH /organization/monitoring-metrics"
 reason = "Organization monitoring configuration remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /organization/users"
@@ -287,62 +287,62 @@ reviewed_at = "2026-10-14"
 [[known_gap]]
 operation = "GET /personas/tags"
 reason = "Persona tag-value discovery remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /personas/{persona_id}/versions"
 reason = "Persona version history remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /personas/{persona_id}/versions/{version_id}/revert"
 reason = "Persona version rollback remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /personas/{persona_id}/duplicate"
 reason = "Persona duplication remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /review-annotations:withMetricOutputs"
 reason = "Advanced review reads remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /review-annotations/metric-health-stats"
 reason = "Review analytics remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /review-projects/{project_id}/insights"
 reason = "Review analytics remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /review-projects/{project_id}/metric-agreement"
 reason = "Review analytics remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /review-projects/{project_id}/progress"
 reason = "Review analytics remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /review-projects/disagreement-state"
 reason = "Review analytics remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /runs/tags"
 reason = "Run tag-value discovery remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /scheduled-runs/{scheduled_run_id}/runs"
 reason = "Scheduled-run execution history remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /conversations/simulated:rerunMetrics"
@@ -362,77 +362,77 @@ reviewed_at = "2026-10-14"
 [[known_gap]]
 operation = "GET /integrations/slack"
 reason = "Slack integration lifecycle remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /integrations/slack/connect"
 reason = "Slack integration lifecycle remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "DELETE /integrations/slack"
 reason = "Slack integration lifecycle remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /test-sets/{test_set_id}/agents"
 reason = "Test-set agent associations remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /test-sets/{test_set_id}/agents:add"
 reason = "Test-set agent associations remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "DELETE /test-sets/{test_set_id}/agents/{agent_id}"
 reason = "Test-set agent associations remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /test-sets/{test_set_id}/records"
 reason = "Test-set record export remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /test-sets/{test_set_id}/versions"
 reason = "Test-set version history remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /test-sets/{test_set_id}/versions/{version_id}/revert"
 reason = "Test-set version rollback remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /test-sets/{test_set_id}/duplicate"
 reason = "Test-set duplication remains to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /traces"
 reason = "OTLP ingestion is intentionally delegated to OpenTelemetry SDKs rather than JSON CLI input."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "GET /webhooks"
 reason = "Webhook resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /webhooks"
 reason = "Webhook resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "PATCH /webhooks/{webhook_id}"
 reason = "Webhook resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "DELETE /webhooks/{webhook_id}"
 reason = "Webhook resources remain to be modeled under COVAL-2079."
-reviewed_at = "2026-07-30"
+reviewed_at = "2026-11-30"
 
 [[known_gap]]
 operation = "POST /review-projects/{project_id}/complete-conversation"
@@ -492,6 +492,18 @@ operation = "POST /workspaces"
 field = "slug"
 reason = "Deprecated and ignored by the API, including when null; workspaces are identified by the returned id."
 reviewed_at = "2026-11-06"
+
+[[known_field_gap]]
+operation = "POST /metrics"
+field = "tazo_window_seconds"
+reason = "This setting applies only to Tazo audio judges. Use the API to configure a custom clip duration."
+reviewed_at = "2026-12-07"
+
+[[known_field_gap]]
+operation = "PATCH /metrics/{id}"
+field = "tazo_window_seconds"
+reason = "This setting applies only to Tazo audio judges. Use the API to change the duration or reset it to the default."
+reviewed_at = "2026-12-07"
 
 [[known_gap]]
 operation = "GET /conversations/simulated/{conversation_id}/comments"
@@ -902,3 +914,55 @@ operation = "GET /api-keys"
 in = "query"
 name = "environment"
 reason = "Served by the public API, which filters keys by environment, but omitted from its published OpenAPI parameters."
+
+[[known_gap]]
+operation = "GET /clustering-assignments"
+reason = "Cluster-assignment browsing needs dedicated command and pagination UX; this new command family remains to be modeled under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "GET /clustering-runs"
+reason = "Clustering-run discovery and pagination need a dedicated command family under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "GET /clustering-runs/latest"
+reason = "Latest clustering-run lookup remains part of the unmodeled clustering command family under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "GET /clustering-runs/{run_id}"
+reason = "Clustering-run details remain part of the unmodeled clustering command family under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "GET /metrics/catalog"
+reason = "Shared metric-catalog discovery needs dedicated command and pagination UX under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "GET /metrics/catalog/{entry_id}"
+reason = "Shared metric-catalog entry inspection remains part of the unmodeled catalog command family under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "POST /metrics/catalog/{entry_id}/copy"
+reason = "Copying a shared catalog entry into the active organization requires explicit destination and mutation UX under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "GET /organization/caller-id"
+reason = "Organization caller-ID pool and carrier-authorized ANI configuration have no first-class CLI command yet; track the new command family under COVAL-2079."
+reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "PATCH /organization/caller-id"
+reason = "Replacing carrier-verified organization ANI allowlists needs dedicated validation and mutation UX under COVAL-2079; this audit does not introduce caller-ID administration."
+reviewed_at = "2026-11-24"
+
+[[known_parameter_gap]]
+operation = "GET /metrics/{metric_id}"
+in = "query"
+name = "include"
+reason = "The reviewed_audit_admission expansion exposes a bounded human-review capability; dedicated audit-admission UX remains to be modeled under COVAL-2079."
+reviewed_at = "2026-11-24"

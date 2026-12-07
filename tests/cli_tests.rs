@@ -3723,30 +3723,44 @@ async fn test_test_sets_update_forwards_tags() {
 async fn test_test_sets_create_forwards_prompt() {
     let mock_server = MockServer::start().await;
     let capture = BodyCapture::default();
+    let directory = tempfile::tempdir().unwrap();
+    let input_file = directory.path().join("test-set.json");
+    std::fs::write(
+        &input_file,
+        r#"{"display_name":"Tagged","prompt":"From file"}"#,
+    )
+    .unwrap();
 
     Mock::given(method("POST"))
         .and(path("/v1/test-sets"))
         .and(header("X-API-Key", "test_key"))
         .and(capture.clone())
         .respond_with(ResponseTemplate::new(200).set_body_json(test_set_patch_response()))
+        .expect(4)
         .mount(&mock_server)
         .await;
 
-    coval()
-        .arg("--api-key")
-        .arg("test_key")
-        .arg("--api-url")
-        .arg(mock_server.uri())
-        .arg("test-sets")
-        .arg("create")
-        .arg("--name")
-        .arg("Tagged")
-        .arg("--prompt")
-        .arg("Speak slowly.")
+    coval_with_api(&mock_server)
+        .args(["test-sets", "create", "--input-json"])
+        .arg(format!("@{}", input_file.display()))
+        .args(["--prompt", "Speak slowly."])
         .assert()
         .success();
 
     assert_eq!(capture.take()["prompt"], "Speak slowly.");
+
+    for input in [
+        json!({"display_name": "Tagged", "prompt": null}),
+        json!({"display_name": "Tagged", "prompt": ""}),
+        json!({"display_name": "Tagged"}),
+    ] {
+        coval_with_api(&mock_server)
+            .args(["test-sets", "create", "--input-json"])
+            .arg(input.to_string())
+            .assert()
+            .success();
+        assert_eq!(capture.take(), input);
+    }
 }
 
 #[tokio::test]
@@ -3793,40 +3807,27 @@ async fn test_test_sets_update_prompt_set_clear_and_omit() {
 
 #[tokio::test]
 async fn test_test_sets_get_returns_prompt() {
-    let mock_server = MockServer::start().await;
+    for expected in [Some(json!("Speak slowly.")), Some(Value::Null), None] {
+        let mock_server = MockServer::start().await;
+        let mut response = test_set_patch_response();
+        if let Some(prompt) = &expected {
+            response["test_set"]["prompt"] = prompt.clone();
+        }
+        Mock::given(method("GET"))
+            .and(path("/v1/test-sets/ts123"))
+            .and(header("X-API-Key", "test_key"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(response))
+            .mount(&mock_server)
+            .await;
 
-    Mock::given(method("GET"))
-        .and(path("/v1/test-sets/ts123"))
-        .and(header("X-API-Key", "test_key"))
-        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
-            "test_set": {
-                "name": "testSets/ts123",
-                "id": "ts123",
-                "slug": "tagged",
-                "display_name": "Tagged",
-                "prompt": "Speak slowly.",
-                "create_time": "2026-09-02T10:30:00Z"
-            }
-        })))
-        .mount(&mock_server)
-        .await;
-
-    let value = stdout_json(
-        coval()
-            .arg("--api-key")
-            .arg("test_key")
-            .arg("--api-url")
-            .arg(mock_server.uri())
-            .arg("--format")
-            .arg("json")
-            .arg("test-sets")
-            .arg("get")
-            .arg("ts123")
-            .assert()
-            .success(),
-    );
-
-    assert_eq!(value["prompt"], "Speak slowly.");
+        let value = stdout_json(
+            coval_with_api(&mock_server)
+                .args(["--format", "json", "test-sets", "get", "ts123"])
+                .assert()
+                .success(),
+        );
+        assert_eq!(value.get("prompt"), expected.as_ref());
+    }
 }
 
 #[tokio::test]
