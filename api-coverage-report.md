@@ -17,10 +17,10 @@ and update `reviewed_at`.
 
 | Metric | Value |
 | --- | ---: |
-| Reconciliation status | ACTION REQUIRED |
+| Reconciliation status | PASS |
 | Published operations | 210 |
 | First-class CLI operations | 131 |
-| Reviewed gaps | 77 |
+| Reviewed gaps | 79 |
 | Client operations | 155 |
 | Published request fields on covered operations | 481 |
 | Request fields modeled by the CLI | 478 |
@@ -39,8 +39,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published operations without CLI commands
 
-- `GET /review-projects/{project_id}/review-form/answers:lookup`
-- `POST /review-projects/{project_id}/review-form/answers:save`
+- None.
 
 ## Reviewed gaps no longer present
 
@@ -64,7 +63,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## Coverage snapshot mismatches
 
-- `published_operations: recorded 208, current 210`
+- None.
 
 ## Client-only operations
 
