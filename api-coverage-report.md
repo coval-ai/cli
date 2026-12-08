@@ -17,8 +17,8 @@ and update `reviewed_at`.
 
 | Metric | Value |
 | --- | ---: |
-| Reconciliation status | PASS |
-| Published operations | 208 |
+| Reconciliation status | ACTION REQUIRED |
+| Published operations | 210 |
 | First-class CLI operations | 131 |
 | Reviewed gaps | 77 |
 | Client operations | 155 |
@@ -39,7 +39,8 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published operations without CLI commands
 
-- None.
+- `GET /review-projects/{project_id}/review-form/answers:lookup`
+- `POST /review-projects/{project_id}/review-form/answers:save`
 
 ## Reviewed gaps no longer present
 
@@ -63,7 +64,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## Coverage snapshot mismatches
 
-- None.
+- `published_operations: recorded 208, current 210`
 
 ## Client-only operations
 
@@ -108,6 +109,7 @@ Catalog: https://api.coval.dev/v1/openapi
 - `GET /review-projects/{project_id}/insights`
 - `GET /review-projects/{project_id}/metric-agreement`
 - `GET /review-projects/{project_id}/progress`
+- `GET /review-projects/{project_id}/review-form/answers:lookup`
 - `GET /runs/tags`
 - `GET /scheduled-runs/{scheduled_run_id}/runs`
 - `GET /simulations/{simulation_id}/attributes/{attribute_name}`
@@ -142,6 +144,7 @@ Catalog: https://api.coval.dev/v1/openapi
 - `POST /review-annotations:withMetricOutputs`
 - `POST /review-projects/disagreement-state`
 - `POST /review-projects/{project_id}/complete-conversation`
+- `POST /review-projects/{project_id}/review-form/answers:save`
 - `POST /sofia/delegation-token`
 - `POST /test-sets/{test_set_id}/agents:add`
 - `POST /test-sets/{test_set_id}/duplicate`
