@@ -17,14 +17,14 @@ and update `reviewed_at`.
 
 | Metric | Value |
 | --- | ---: |
-| Reconciliation status | ACTION REQUIRED |
+| Reconciliation status | PASS |
 | Published operations | 226 |
 | First-class CLI operations | 131 |
-| Reviewed gaps | 79 |
+| Reviewed gaps | 95 |
 | Client operations | 155 |
 | Published request fields on covered operations | 484 |
 | Request fields modeled by the CLI | 478 |
-| Reviewed request-field gaps | 3 |
+| Reviewed request-field gaps | 6 |
 | Published header and query parameters on covered operations | 197 |
 | Parameters the CLI can send | 144 |
 | Reviewed parameter gaps | 53 |
@@ -39,22 +39,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published operations without CLI commands
 
-- `DELETE /review-projects/{project_id}/review-form/options/{option_id}`
-- `DELETE /review-projects/{project_id}/review-form/questions/{question_id}`
-- `GET /review-projects/{project_id}/review-form`
-- `GET /review-projects/{project_id}/review-form/answers`
-- `GET /review-projects/{project_id}/review-form:export`
-- `PATCH /review-projects/{project_id}/review-form/options/{option_id}`
-- `PATCH /review-projects/{project_id}/review-form/questions/{question_id}`
-- `POST /review-projects/{project_id}/review-form/options`
-- `POST /review-projects/{project_id}/review-form/options/{option_id}/undelete`
-- `POST /review-projects/{project_id}/review-form/options:merge`
-- `POST /review-projects/{project_id}/review-form/options:reorder`
-- `POST /review-projects/{project_id}/review-form/questions`
-- `POST /review-projects/{project_id}/review-form/questions/{question_id}/undelete`
-- `POST /review-projects/{project_id}/review-form/questions:purgeDeleted`
-- `POST /review-projects/{project_id}/review-form/questions:reorder`
-- `POST /review-projects/{project_id}/review-form:import`
+- None.
 
 ## Reviewed gaps no longer present
 
@@ -78,8 +63,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## Coverage snapshot mismatches
 
-- `published_operations: recorded 210, current 226`
-- `published_request_fields: recorded 481, current 484`
+- None.
 
 ## Client-only operations
 
@@ -185,9 +169,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published request fields the CLI drops
 
-- `POST /agents resource_key`
-- `POST /personas resource_key`
-- `POST /test-sets resource_key`
+- None.
 
 ## Reviewed request-field gaps no longer present
 
