@@ -12,7 +12,7 @@
 [snapshot]
 catalog_url = "https://api.coval.dev/v1/openapi"
 reviewed_at = "2026-12-07"
-published_operations = 208
+published_operations = 210
 cli_supported_operations = 131
 published_request_fields = 481
 cli_modeled_request_fields = 478
@@ -330,6 +330,11 @@ reason = "Review analytics remain to be modeled under COVAL-2079."
 reviewed_at = "2026-11-30"
 
 [[known_gap]]
+operation = "GET /review-projects/{project_id}/review-form/answers:lookup"
+reason = "The CLI has no review-form answer command. A lookup command needs explicit conversation and reviewer selection."
+reviewed_at = "2026-12-07"
+
+[[known_gap]]
 operation = "POST /review-projects/disagreement-state"
 reason = "Review analytics remain to be modeled under COVAL-2079."
 reviewed_at = "2026-11-30"
@@ -438,6 +443,11 @@ reviewed_at = "2026-11-30"
 operation = "POST /review-projects/{project_id}/complete-conversation"
 reason = "Project-scoped completion remains to be modeled under COVAL-2079; this explicit write needs a deliberate command workflow rather than being exposed by the parity refresh."
 reviewed_at = "2026-10-05"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/answers:save"
+reason = "This operation replaces the full review-form answer set and can clear it. A command needs explicit replacement and reviewer selection."
+reviewed_at = "2026-12-07"
 
 [[known_gap]]
 operation = "POST /sofia/delegation-token"

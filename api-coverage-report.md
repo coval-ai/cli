@@ -18,9 +18,9 @@ and update `reviewed_at`.
 | Metric | Value |
 | --- | ---: |
 | Reconciliation status | PASS |
-| Published operations | 208 |
+| Published operations | 210 |
 | First-class CLI operations | 131 |
-| Reviewed gaps | 77 |
+| Reviewed gaps | 79 |
 | Client operations | 155 |
 | Published request fields on covered operations | 481 |
 | Request fields modeled by the CLI | 478 |
@@ -108,6 +108,7 @@ Catalog: https://api.coval.dev/v1/openapi
 - `GET /review-projects/{project_id}/insights`
 - `GET /review-projects/{project_id}/metric-agreement`
 - `GET /review-projects/{project_id}/progress`
+- `GET /review-projects/{project_id}/review-form/answers:lookup`
 - `GET /runs/tags`
 - `GET /scheduled-runs/{scheduled_run_id}/runs`
 - `GET /simulations/{simulation_id}/attributes/{attribute_name}`
@@ -142,6 +143,7 @@ Catalog: https://api.coval.dev/v1/openapi
 - `POST /review-annotations:withMetricOutputs`
 - `POST /review-projects/disagreement-state`
 - `POST /review-projects/{project_id}/complete-conversation`
+- `POST /review-projects/{project_id}/review-form/answers:save`
 - `POST /sofia/delegation-token`
 - `POST /test-sets/{test_set_id}/agents:add`
 - `POST /test-sets/{test_set_id}/duplicate`
