@@ -17,12 +17,12 @@ and update `reviewed_at`.
 
 | Metric | Value |
 | --- | ---: |
-| Reconciliation status | PASS |
-| Published operations | 210 |
+| Reconciliation status | ACTION REQUIRED |
+| Published operations | 226 |
 | First-class CLI operations | 131 |
 | Reviewed gaps | 79 |
 | Client operations | 155 |
-| Published request fields on covered operations | 481 |
+| Published request fields on covered operations | 484 |
 | Request fields modeled by the CLI | 478 |
 | Reviewed request-field gaps | 3 |
 | Published header and query parameters on covered operations | 197 |
@@ -39,7 +39,22 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published operations without CLI commands
 
-- None.
+- `DELETE /review-projects/{project_id}/review-form/options/{option_id}`
+- `DELETE /review-projects/{project_id}/review-form/questions/{question_id}`
+- `GET /review-projects/{project_id}/review-form`
+- `GET /review-projects/{project_id}/review-form/answers`
+- `GET /review-projects/{project_id}/review-form:export`
+- `PATCH /review-projects/{project_id}/review-form/options/{option_id}`
+- `PATCH /review-projects/{project_id}/review-form/questions/{question_id}`
+- `POST /review-projects/{project_id}/review-form/options`
+- `POST /review-projects/{project_id}/review-form/options/{option_id}/undelete`
+- `POST /review-projects/{project_id}/review-form/options:merge`
+- `POST /review-projects/{project_id}/review-form/options:reorder`
+- `POST /review-projects/{project_id}/review-form/questions`
+- `POST /review-projects/{project_id}/review-form/questions/{question_id}/undelete`
+- `POST /review-projects/{project_id}/review-form/questions:purgeDeleted`
+- `POST /review-projects/{project_id}/review-form/questions:reorder`
+- `POST /review-projects/{project_id}/review-form:import`
 
 ## Reviewed gaps no longer present
 
@@ -63,7 +78,8 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## Coverage snapshot mismatches
 
-- None.
+- `published_operations: recorded 210, current 226`
+- `published_request_fields: recorded 481, current 484`
 
 ## Client-only operations
 
@@ -74,6 +90,8 @@ Catalog: https://api.coval.dev/v1/openapi
 - `DELETE /alerts/{alert_id}`
 - `DELETE /integrations/slack`
 - `DELETE /metrics/flows/{flow_id}`
+- `DELETE /review-projects/{project_id}/review-form/options/{option_id}`
+- `DELETE /review-projects/{project_id}/review-form/questions/{question_id}`
 - `DELETE /test-sets/{test_set_id}/agents/{agent_id}`
 - `DELETE /webhooks/{webhook_id}`
 - `GET /agents/{agent_id}/versions`
@@ -108,7 +126,10 @@ Catalog: https://api.coval.dev/v1/openapi
 - `GET /review-projects/{project_id}/insights`
 - `GET /review-projects/{project_id}/metric-agreement`
 - `GET /review-projects/{project_id}/progress`
+- `GET /review-projects/{project_id}/review-form`
+- `GET /review-projects/{project_id}/review-form/answers`
 - `GET /review-projects/{project_id}/review-form/answers:lookup`
+- `GET /review-projects/{project_id}/review-form:export`
 - `GET /runs/tags`
 - `GET /scheduled-runs/{scheduled_run_id}/runs`
 - `GET /simulations/{simulation_id}/attributes/{attribute_name}`
@@ -122,6 +143,8 @@ Catalog: https://api.coval.dev/v1/openapi
 - `PATCH /organization/caller-id`
 - `PATCH /organization/conversation-metrics`
 - `PATCH /organization/monitoring-metrics`
+- `PATCH /review-projects/{project_id}/review-form/options/{option_id}`
+- `PATCH /review-projects/{project_id}/review-form/questions/{question_id}`
 - `PATCH /webhooks/{webhook_id}`
 - `POST /agents/{agent_id}/duplicate`
 - `POST /agents/{agent_id}/versions/{version_id}/revert`
@@ -144,6 +167,15 @@ Catalog: https://api.coval.dev/v1/openapi
 - `POST /review-projects/disagreement-state`
 - `POST /review-projects/{project_id}/complete-conversation`
 - `POST /review-projects/{project_id}/review-form/answers:save`
+- `POST /review-projects/{project_id}/review-form/options`
+- `POST /review-projects/{project_id}/review-form/options/{option_id}/undelete`
+- `POST /review-projects/{project_id}/review-form/options:merge`
+- `POST /review-projects/{project_id}/review-form/options:reorder`
+- `POST /review-projects/{project_id}/review-form/questions`
+- `POST /review-projects/{project_id}/review-form/questions/{question_id}/undelete`
+- `POST /review-projects/{project_id}/review-form/questions:purgeDeleted`
+- `POST /review-projects/{project_id}/review-form/questions:reorder`
+- `POST /review-projects/{project_id}/review-form:import`
 - `POST /sofia/delegation-token`
 - `POST /test-sets/{test_set_id}/agents:add`
 - `POST /test-sets/{test_set_id}/duplicate`
@@ -153,7 +185,9 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published request fields the CLI drops
 
-- None.
+- `POST /agents resource_key`
+- `POST /personas resource_key`
+- `POST /test-sets resource_key`
 
 ## Reviewed request-field gaps no longer present
 
@@ -170,7 +204,10 @@ Catalog: https://api.coval.dev/v1/openapi
 ## All current request-field gaps
 
 - `PATCH /metrics/{id} tazo_window_seconds`
+- `POST /agents resource_key`
 - `POST /metrics tazo_window_seconds`
+- `POST /personas resource_key`
+- `POST /test-sets resource_key`
 - `POST /workspaces slug`
 
 ## New published parameters the CLI cannot send
