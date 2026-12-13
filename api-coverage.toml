@@ -12,9 +12,9 @@
 [snapshot]
 catalog_url = "https://api.coval.dev/v1/openapi"
 reviewed_at = "2026-12-07"
-published_operations = 210
+published_operations = 226
 cli_supported_operations = 131
-published_request_fields = 481
+published_request_fields = 484
 cli_modeled_request_fields = 478
 published_parameters = 197
 cli_supported_parameters = 144
@@ -450,6 +450,86 @@ reason = "This operation replaces the full review-form answer set and can clear 
 reviewed_at = "2026-12-07"
 
 [[known_gap]]
+operation = "GET /review-projects/{project_id}/review-form"
+reason = "The CLI exposes review project metadata, but does not yet render project form definitions."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "GET /review-projects/{project_id}/review-form/answers"
+reason = "The CLI has no project-wide form answer listing workflow with reviewer filtering and pagination."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "GET /review-projects/{project_id}/review-form:export"
+reason = "Review-form document export needs an output contract for the portable form format."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form:import"
+reason = "Import needs an explicit form document input and a way to display the resulting changes."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/questions"
+reason = "Question creation needs a form authoring workflow that handles question types and parent answers."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "PATCH /review-projects/{project_id}/review-form/questions/{question_id}"
+reason = "Question edits need a form authoring workflow that preserves omitted and explicitly cleared fields."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "DELETE /review-projects/{project_id}/review-form/questions/{question_id}"
+reason = "Question removal needs an explicit form-management command that explains its effects on the form."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/questions/{question_id}/undelete"
+reason = "Question restoration is deferred with question removal; there is no form-management command group."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/questions:purgeDeleted"
+reason = "Permanently removing deleted questions needs a separate destructive command with explicit scope."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/questions:reorder"
+reason = "Reordering needs a command that selects the parent and supplies the ordered question IDs."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/options"
+reason = "Creating form options requires question selection and a dedicated form authoring command."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "PATCH /review-projects/{project_id}/review-form/options/{option_id}"
+reason = "Option edits are part of form authoring, which is outside the current CLI review project commands."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "DELETE /review-projects/{project_id}/review-form/options/{option_id}"
+reason = "Option removal needs an explicit form-management command that explains its effects on the form."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/options/{option_id}/undelete"
+reason = "Option restoration is deferred with option removal; there is no form-management command group."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/options:merge"
+reason = "Option merging needs explicit source and destination option selection."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
+operation = "POST /review-projects/{project_id}/review-form/options:reorder"
+reason = "Reordering needs a command that selects the question and supplies the ordered option IDs."
+reviewed_at = "2026-12-09"
+
+[[known_gap]]
 operation = "POST /sofia/delegation-token"
 reason = "Customer API-key delegation token minting remains to be modeled under COVAL-2079 with an explicit security-sensitive CLI workflow."
 reviewed_at = "2026-10-05"
@@ -496,6 +576,24 @@ reason = "Served but deliberately hidden from the published schema as an interna
 operation = "POST /conversations/uploaded:submit"
 field = "audio"
 reason = "Served but deliberately hidden from the published schema as an internal field; the API still accepts it."
+
+[[known_field_gap]]
+operation = "POST /agents"
+field = "resource_key"
+reason = "The CLI create command does not expose keyed desired-state writes, which can update an existing agent."
+reviewed_at = "2026-12-09"
+
+[[known_field_gap]]
+operation = "POST /personas"
+field = "resource_key"
+reason = "The CLI create command does not expose keyed desired-state writes, which can update an existing persona."
+reviewed_at = "2026-12-09"
+
+[[known_field_gap]]
+operation = "POST /test-sets"
+field = "resource_key"
+reason = "A keyed write can replace an existing test set's ordered case list; the CLI keeps that behavior out of the create command."
+reviewed_at = "2026-12-09"
 
 [[known_field_gap]]
 operation = "POST /workspaces"
