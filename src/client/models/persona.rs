@@ -94,6 +94,24 @@ pub struct CreatePersonaRequest {
     pub voice_speed: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hold_music_timeout_seconds: Option<f64>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_checkin_seconds: Option<Option<f64>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_checkin_texts: Option<Option<Vec<String>>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_max_checkins_before_hangup: Option<Option<i64>>,
     /// Mutually exclusive with `audio_degradation`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub situate_speaker: Option<String>,
@@ -162,6 +180,24 @@ pub struct UpdatePersonaRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub hold_music_timeout_seconds: Option<Option<f64>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_checkin_seconds: Option<Option<f64>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_checkin_texts: Option<Option<Vec<String>>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_max_checkins_before_hangup: Option<Option<i64>>,
     /// Mutually exclusive with `audio_degradation`; an explicit null clears it.
     #[serde(
         default,

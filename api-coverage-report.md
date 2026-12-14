@@ -18,12 +18,12 @@ and update `reviewed_at`.
 | Metric | Value |
 | --- | ---: |
 | Reconciliation status | PASS |
-| Published operations | 226 |
+| Published operations | 228 |
 | First-class CLI operations | 131 |
-| Reviewed gaps | 95 |
+| Reviewed gaps | 97 |
 | Client operations | 155 |
-| Published request fields on covered operations | 484 |
-| Request fields modeled by the CLI | 478 |
+| Published request fields on covered operations | 492 |
+| Request fields modeled by the CLI | 486 |
 | Reviewed request-field gaps | 6 |
 | Published header and query parameters on covered operations | 197 |
 | Parameters the CLI can send | 144 |
@@ -130,11 +130,13 @@ Catalog: https://api.coval.dev/v1/openapi
 - `PATCH /review-projects/{project_id}/review-form/options/{option_id}`
 - `PATCH /review-projects/{project_id}/review-form/questions/{question_id}`
 - `PATCH /webhooks/{webhook_id}`
+- `POST /agents/{agent_id}/deployments`
 - `POST /agents/{agent_id}/duplicate`
 - `POST /agents/{agent_id}/versions/{version_id}/revert`
 - `POST /alerts`
 - `POST /alerts/{alert_id}/test-evaluate`
 - `POST /audio:upload`
+- `POST /clustering-runs/{run_id}/queryReplay`
 - `POST /conversation-python-analyses`
 - `POST /conversations/simulated:rerunMetrics`
 - `POST /integrations/slack/connect`
