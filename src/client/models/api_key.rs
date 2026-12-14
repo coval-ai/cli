@@ -115,6 +115,25 @@ pub struct CreateApiKeyRequest {
     pub environment: ApiKeyEnvironment,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub permissions: Option<Vec<String>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub role: Option<Option<ApiKeyRole>>,
+    #[serde(
+        default,
+        deserialize_with = "super::non_nullable_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workspace_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum ApiKeyRole {
+    Admin,
+    Member,
 }
 
 #[derive(Debug, Serialize, Deserialize)]

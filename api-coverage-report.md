@@ -17,13 +17,13 @@ and update `reviewed_at`.
 
 | Metric | Value |
 | --- | ---: |
-| Reconciliation status | ACTION REQUIRED |
+| Reconciliation status | PASS |
 | Published operations | 228 |
 | First-class CLI operations | 131 |
-| Reviewed gaps | 95 |
+| Reviewed gaps | 97 |
 | Client operations | 155 |
-| Published request fields on covered operations | 490 |
-| Request fields modeled by the CLI | 478 |
+| Published request fields on covered operations | 492 |
+| Request fields modeled by the CLI | 486 |
 | Reviewed request-field gaps | 6 |
 | Published header and query parameters on covered operations | 197 |
 | Parameters the CLI can send | 144 |
@@ -39,8 +39,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published operations without CLI commands
 
-- `POST /agents/{agent_id}/deployments`
-- `POST /clustering-runs/{run_id}/queryReplay`
+- None.
 
 ## Reviewed gaps no longer present
 
@@ -64,8 +63,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## Coverage snapshot mismatches
 
-- `published_operations: recorded 226, current 228`
-- `published_request_fields: recorded 484, current 490`
+- None.
 
 ## Client-only operations
 
@@ -173,12 +171,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published request fields the CLI drops
 
-- `PATCH /personas/{id} idle_checkin_seconds`
-- `PATCH /personas/{id} idle_checkin_texts`
-- `PATCH /personas/{id} idle_max_checkins_before_hangup`
-- `POST /personas idle_checkin_seconds`
-- `POST /personas idle_checkin_texts`
-- `POST /personas idle_max_checkins_before_hangup`
+- None.
 
 ## Reviewed request-field gaps no longer present
 
@@ -195,14 +188,8 @@ Catalog: https://api.coval.dev/v1/openapi
 ## All current request-field gaps
 
 - `PATCH /metrics/{id} tazo_window_seconds`
-- `PATCH /personas/{id} idle_checkin_seconds`
-- `PATCH /personas/{id} idle_checkin_texts`
-- `PATCH /personas/{id} idle_max_checkins_before_hangup`
 - `POST /agents resource_key`
 - `POST /metrics tazo_window_seconds`
-- `POST /personas idle_checkin_seconds`
-- `POST /personas idle_checkin_texts`
-- `POST /personas idle_max_checkins_before_hangup`
 - `POST /personas resource_key`
 - `POST /test-sets resource_key`
 - `POST /workspaces slug`

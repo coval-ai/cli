@@ -2269,6 +2269,9 @@ fn newly_modeled_persona_fields() -> Value {
         "voice_volume": 1.5,
         "voice_speed": 0.9,
         "hold_music_timeout_seconds": 45.0,
+        "idle_checkin_seconds": 5.2,
+        "idle_checkin_texts": ["Hello?", "Are you still there?"],
+        "idle_max_checkins_before_hangup": 0,
         "situate_speaker": "speakerphone-easy",
         "interruption_rate": "HIGH",
         "silent_mode": false,
@@ -2315,6 +2318,31 @@ async fn test_personas_create_forwards_every_modeled_field() {
     let body = capture.take();
     for (key, expected) in fields.as_object().unwrap() {
         assert_eq!(&body[key], expected, "field {key} must reach the API");
+    }
+
+    let idle_fields = [
+        "idle_checkin_seconds",
+        "idle_checkin_texts",
+        "idle_max_checkins_before_hangup",
+    ];
+    for send_null in [false, true] {
+        let mut input = json!({"name": "Caller", "voice_name": "marina", "language_code": "en-US"});
+        if send_null {
+            for key in idle_fields {
+                input[key] = Value::Null;
+            }
+        }
+
+        coval_with_api(&mock_server)
+            .args(["personas", "create", "--input-json"])
+            .arg(input.to_string())
+            .assert()
+            .success();
+
+        let body = capture.take();
+        for key in idle_fields {
+            assert_eq!(body.get(key), input.get(key), "unexpected value for {key}");
+        }
     }
 }
 
@@ -2381,6 +2409,9 @@ async fn test_personas_update_forwards_an_explicit_null_to_clear() {
                 "voice_volume": null,
                 "voice_speed": null,
                 "hold_music_timeout_seconds": null,
+                "idle_checkin_seconds": null,
+                "idle_checkin_texts": null,
+                "idle_max_checkins_before_hangup": null,
                 "silent_mode": null,
                 "multi_phone_config": null,
                 "initialization_parameters": null,
@@ -2402,6 +2433,9 @@ async fn test_personas_update_forwards_an_explicit_null_to_clear() {
         "voice_volume",
         "voice_speed",
         "hold_music_timeout_seconds",
+        "idle_checkin_seconds",
+        "idle_checkin_texts",
+        "idle_max_checkins_before_hangup",
         "silent_mode",
         "multi_phone_config",
         "initialization_parameters",
@@ -2448,6 +2482,9 @@ async fn test_personas_update_omits_unset_clearable_fields() {
         "voice_volume",
         "voice_speed",
         "hold_music_timeout_seconds",
+        "idle_checkin_seconds",
+        "idle_checkin_texts",
+        "idle_max_checkins_before_hangup",
         "interruption_rate",
         "tags",
     ] {
@@ -2732,10 +2769,12 @@ async fn test_personas_background_sounds_update_clears_acoustic_source_type() {
 #[tokio::test]
 async fn test_api_key_create_warning_agent_mode() {
     let mock_server = MockServer::start().await;
+    let capture = BodyCapture::default();
 
     Mock::given(method("POST"))
         .and(path("/v1/api-keys"))
         .and(header("X-API-Key", "test_key"))
+        .and(capture.clone())
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
             "api_key": {
                 "id": "key123",
@@ -2745,10 +2784,13 @@ async fn test_api_key_create_warning_agent_mode() {
                 "environment": "DEVELOPMENT",
                 "status": "ACTIVE",
                 "permissions": [],
+                "role": "MEMBER",
+                "workspace_ids": ["01HX2000000000000000000001"],
                 "api_key": "coval_secret_123",
                 "create_time": "2025-01-15T10:30:00Z"
             }
         })))
+        .expect(4)
         .mount(&mock_server)
         .await;
 
@@ -2767,6 +2809,8 @@ async fn test_api_key_create_warning_agent_mode() {
             .arg("service")
             .arg("--environment")
             .arg("development")
+            .arg("--input-json")
+            .arg(r#"{"role":"MEMBER","workspace_ids":["01HX2000000000000000000001"]}"#)
             .assert()
             .success()
             .stderr(predicate::str::is_empty()),
@@ -2777,6 +2821,50 @@ async fn test_api_key_create_warning_agent_mode() {
     assert_eq!(value["operation"], "create");
     assert_eq!(value["warnings"][0]["code"], "store_api_key");
     assert_eq!(value["data"]["api_key"], "coval_secret_123");
+    let body = capture.take();
+    assert_eq!(body["role"], "MEMBER");
+    assert_eq!(body["workspace_ids"], json!(["01HX2000000000000000000001"]));
+    assert_eq!(value["data"]["role"], body["role"]);
+    assert_eq!(value["data"]["workspace_ids"], body["workspace_ids"]);
+
+    for input in [
+        json!({}),
+        json!({"role": null, "workspace_ids": []}),
+        json!({"role": "ADMIN"}),
+    ] {
+        coval_with_api(&mock_server)
+            .args([
+                "api-keys",
+                "create",
+                "--type",
+                "service",
+                "--environment",
+                "development",
+                "--input-json",
+            ])
+            .arg(input.to_string())
+            .assert()
+            .success();
+
+        let body = capture.take();
+        for key in ["role", "workspace_ids"] {
+            assert_eq!(body.get(key), input.get(key), "unexpected value for {key}");
+        }
+    }
+
+    coval_with_api(&mock_server)
+        .args([
+            "api-keys",
+            "create",
+            "--type",
+            "service",
+            "--environment",
+            "development",
+            "--input-json",
+            r#"{"workspace_ids":null}"#,
+        ])
+        .assert()
+        .failure();
 }
 
 #[tokio::test]

@@ -11,11 +11,11 @@
 
 [snapshot]
 catalog_url = "https://api.coval.dev/v1/openapi"
-reviewed_at = "2026-12-07"
-published_operations = 226
+reviewed_at = "2026-12-14"
+published_operations = 228
 cli_supported_operations = 131
-published_request_fields = 484
-cli_modeled_request_fields = 478
+published_request_fields = 492
+cli_modeled_request_fields = 486
 published_parameters = 197
 cli_supported_parameters = 144
 
@@ -145,6 +145,11 @@ reviewed_at = "2026-11-30"
 operation = "POST /agents/{agent_id}/duplicate"
 reason = "Agent duplication remains to be modeled under COVAL-2079."
 reviewed_at = "2026-11-30"
+
+[[known_gap]]
+operation = "POST /agents/{agent_id}/deployments"
+reason = "Production deployment reporting can mark agent findings live. A dedicated command needs explicit production intent and idempotent completion handling under COVAL-2079."
+reviewed_at = "2026-12-14"
 
 # Alerts is the canonical published surface after coval-ai/backend#6368. The
 # behaviour is already reachable from the CLI today via `coval monitors`, which
@@ -1042,6 +1047,11 @@ reviewed_at = "2026-11-24"
 operation = "GET /clustering-runs/{run_id}"
 reason = "Clustering-run details remain part of the unmodeled clustering command family under COVAL-2079."
 reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "POST /clustering-runs/{run_id}/queryReplay"
+reason = "The read-only replay query needs explicit workspace scoping and a structured ranges and filters input in the clustering command family under COVAL-2079."
+reviewed_at = "2026-12-14"
 
 [[known_gap]]
 operation = "GET /metrics/catalog"
