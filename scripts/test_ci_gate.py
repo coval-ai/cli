@@ -22,7 +22,7 @@ class CiGateTests(unittest.TestCase):
         self.assertIn("pull_request", events)
         self.assertEqual(["checks_requested"], events["merge_group"]["types"])
         self.assertEqual("Switchboard Gate", self.gate["name"])
-        self.assertEqual("always()", self.gate["if"])
+        self.assertEqual("always() && !cancelled()", self.gate["if"])
         self.assertEqual(["check", "build"], self.gate["needs"])
         build = self.workflow["jobs"]["build"]
         self.assertEqual("check", build["needs"])
