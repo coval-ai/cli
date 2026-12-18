@@ -2522,7 +2522,7 @@ async fn test_personas_update_forwards_the_interruption_rate_flag() {
 }
 
 #[tokio::test]
-async fn test_personas_interruption_instructions_flag_preserves_true_false_and_omitted() {
+async fn test_personas_smart_interruptions_flag_preserves_true_false_and_omitted() {
     let mock_server = MockServer::start().await;
     let persona = json!({
         "persona": {
@@ -2538,16 +2538,14 @@ async fn test_personas_interruption_instructions_flag_preserves_true_false_and_o
             "name": "Test persona",
             "voice_name": "aria",
             "language_code": "en-US",
-            "interruption_instructions_enabled": true
+            "smart_interruptions_enabled": true
         })))
         .respond_with(ResponseTemplate::new(201).set_body_json(persona.clone()))
         .mount(&mock_server)
         .await;
     Mock::given(method("PATCH"))
         .and(path("/v1/personas/persona_123"))
-        .and(body_json(
-            json!({"interruption_instructions_enabled": false}),
-        ))
+        .and(body_json(json!({"smart_interruptions_enabled": false})))
         .respond_with(ResponseTemplate::new(200).set_body_json(persona.clone()))
         .mount(&mock_server)
         .await;
@@ -2572,7 +2570,7 @@ async fn test_personas_interruption_instructions_flag_preserves_true_false_and_o
                     "aria",
                     "--language",
                     "en-US",
-                    "--interruption-instructions-enabled",
+                    "--smart-interruptions-enabled",
                     "true",
                     "--format",
                     "json",
@@ -2590,7 +2588,7 @@ async fn test_personas_interruption_instructions_flag_preserves_true_false_and_o
             "personas",
             "update",
             "persona_123",
-            "--interruption-instructions-enabled",
+            "--smart-interruptions-enabled",
             "false",
             "--format",
             "json",
@@ -2600,6 +2598,75 @@ async fn test_personas_interruption_instructions_flag_preserves_true_false_and_o
             "personas",
             "update",
             "persona_123",
+            "--format",
+            "json",
+        ],
+    ] {
+        assert_eq!(
+            stdout_json(
+                coval_with_api(&mock_server)
+                    .args(args)
+                    .env("HOME", temp_dir.path())
+                    .env("XDG_CONFIG_HOME", temp_dir.path())
+                    .assert()
+                    .success(),
+            )["ok"],
+            true
+        );
+    }
+}
+
+#[tokio::test]
+async fn test_personas_deprecated_interruption_instructions_flag_sends_smart_interruptions_enabled()
+{
+    let mock_server = MockServer::start().await;
+    let persona = json!({
+        "persona": {
+            "resource_name": "personas/persona_123",
+            "id": "persona_123",
+            "name": "Test persona",
+            "create_time": "2025-01-15T10:30:00Z"
+        }
+    });
+    Mock::given(method("POST"))
+        .and(path("/v1/personas"))
+        .and(body_partial_json(json!({
+            "name": "Test persona",
+            "smart_interruptions_enabled": true
+        })))
+        .respond_with(ResponseTemplate::new(201).set_body_json(persona.clone()))
+        .mount(&mock_server)
+        .await;
+    Mock::given(method("PATCH"))
+        .and(path("/v1/personas/persona_123"))
+        .and(body_json(json!({"smart_interruptions_enabled": false})))
+        .respond_with(ResponseTemplate::new(200).set_body_json(persona))
+        .mount(&mock_server)
+        .await;
+    let temp_dir = tempfile::tempdir().unwrap();
+    for args in [
+        vec![
+            "--agent",
+            "personas",
+            "create",
+            "--name",
+            "Test persona",
+            "--voice",
+            "aria",
+            "--language",
+            "en-US",
+            "--interruption-instructions-enabled",
+            "true",
+            "--format",
+            "json",
+        ],
+        vec![
+            "--agent",
+            "personas",
+            "update",
+            "persona_123",
+            "--interruption-instructions-enabled",
+            "false",
             "--format",
             "json",
         ],

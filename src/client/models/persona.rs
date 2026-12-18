@@ -25,7 +25,7 @@ pub struct Persona {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub interruption_rate: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub interruption_instructions_enabled: Option<bool>,
+    pub smart_interruptions_enabled: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub multi_language_stt: Option<bool>,
     pub create_time: DateTime<Utc>,
@@ -83,7 +83,7 @@ pub struct CreatePersonaRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub interruption_rate: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub interruption_instructions_enabled: Option<bool>,
+    pub smart_interruptions_enabled: Option<bool>,
     #[serde(alias = "multiLanguageStt", skip_serializing_if = "Option::is_none")]
     pub multi_language_stt: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -155,7 +155,7 @@ pub struct UpdatePersonaRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub interruption_rate: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub interruption_instructions_enabled: Option<bool>,
+    pub smart_interruptions_enabled: Option<bool>,
     #[serde(alias = "multiLanguageStt", skip_serializing_if = "Option::is_none")]
     pub multi_language_stt: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
