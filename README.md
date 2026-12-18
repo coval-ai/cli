@@ -313,8 +313,8 @@ coval personas update <persona_id> --audio-degradation cell-handoff
 # Make the persona interrupt the agent more often (NONE, LOW, MEDIUM, or HIGH)
 coval personas update <persona_id> --interruption-rate HIGH
 
-# Enable interruption instructions
-coval personas update <persona_id> --interruption-instructions-enabled true
+# Enable Smart Interruptions
+coval personas update <persona_id> --smart-interruptions-enabled true
 
 # Clear a preset. A flag can only set a value, so clearing needs an explicit null.
 coval personas update <persona_id> --input-json '{"situate_speaker":null}'

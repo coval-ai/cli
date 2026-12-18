@@ -115,9 +115,9 @@ pub struct CreateArgs {
     /// Timer-driven interruption of agent speech (NONE, LOW, MEDIUM, or HIGH)
     #[arg(long)]
     interruption_rate: Option<String>,
-    /// Enable or disable interruption instructions
-    #[arg(long)]
-    interruption_instructions_enabled: Option<bool>,
+    /// Enable or disable Smart Interruptions
+    #[arg(long, alias = "interruption-instructions-enabled")]
+    smart_interruptions_enabled: Option<bool>,
     /// Background sound volume multiplier (>= 0.0)
     #[arg(long)]
     background_sound_volume: Option<f64>,
@@ -170,9 +170,9 @@ pub struct UpdateArgs {
     /// Timer-driven interruption of agent speech (NONE, LOW, MEDIUM, or HIGH)
     #[arg(long)]
     interruption_rate: Option<String>,
-    /// Enable or disable interruption instructions
-    #[arg(long)]
-    interruption_instructions_enabled: Option<bool>,
+    /// Enable or disable Smart Interruptions
+    #[arg(long, alias = "interruption-instructions-enabled")]
+    smart_interruptions_enabled: Option<bool>,
     /// Background sound volume multiplier (>= 0.0)
     #[arg(long)]
     background_sound_volume: Option<f64>,
@@ -301,8 +301,8 @@ pub async fn execute(
             input_json::insert(&mut input, "interruption_rate", args.interruption_rate)?;
             input_json::insert(
                 &mut input,
-                "interruption_instructions_enabled",
-                args.interruption_instructions_enabled,
+                "smart_interruptions_enabled",
+                args.smart_interruptions_enabled,
             )?;
             input_json::insert(
                 &mut input,
@@ -346,8 +346,8 @@ pub async fn execute(
             input_json::insert(&mut input, "interruption_rate", args.interruption_rate)?;
             input_json::insert(
                 &mut input,
-                "interruption_instructions_enabled",
-                args.interruption_instructions_enabled,
+                "smart_interruptions_enabled",
+                args.smart_interruptions_enabled,
             )?;
             input_json::insert(
                 &mut input,
