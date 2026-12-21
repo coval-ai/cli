@@ -17,12 +17,12 @@ and update `reviewed_at`.
 
 | Metric | Value |
 | --- | ---: |
-| Reconciliation status | PASS |
-| Published operations | 228 |
+| Reconciliation status | ACTION REQUIRED |
+| Published operations | 229 |
 | First-class CLI operations | 131 |
 | Reviewed gaps | 97 |
 | Client operations | 155 |
-| Published request fields on covered operations | 492 |
+| Published request fields on covered operations | 502 |
 | Request fields modeled by the CLI | 486 |
 | Reviewed request-field gaps | 6 |
 | Published header and query parameters on covered operations | 197 |
@@ -39,7 +39,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published operations without CLI commands
 
-- None.
+- `POST /clustering-runs/{run_id}/queryReplayMembers`
 
 ## Reviewed gaps no longer present
 
@@ -63,7 +63,8 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## Coverage snapshot mismatches
 
-- None.
+- `published_operations: recorded 228, current 229`
+- `published_request_fields: recorded 492, current 502`
 
 ## Client-only operations
 
@@ -137,6 +138,7 @@ Catalog: https://api.coval.dev/v1/openapi
 - `POST /alerts/{alert_id}/test-evaluate`
 - `POST /audio:upload`
 - `POST /clustering-runs/{run_id}/queryReplay`
+- `POST /clustering-runs/{run_id}/queryReplayMembers`
 - `POST /conversation-python-analyses`
 - `POST /conversations/simulated:rerunMetrics`
 - `POST /integrations/slack/connect`
@@ -171,7 +173,16 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published request fields the CLI drops
 
-- None.
+- `PATCH /personas/{id} background_voice`
+- `PATCH /personas/{id} interruption_instructions_enabled`
+- `PATCH /personas/{id} loudness_normalization`
+- `POST /api-keys scope`
+- `POST /api-keys workspace_id`
+- `POST /personas background_voice`
+- `POST /personas interruption_instructions_enabled`
+- `POST /personas loudness_normalization`
+- `POST /review-projects manager_user_ids`
+- `POST /review-projects managers`
 
 ## Reviewed request-field gaps no longer present
 
@@ -188,9 +199,19 @@ Catalog: https://api.coval.dev/v1/openapi
 ## All current request-field gaps
 
 - `PATCH /metrics/{id} tazo_window_seconds`
+- `PATCH /personas/{id} background_voice`
+- `PATCH /personas/{id} interruption_instructions_enabled`
+- `PATCH /personas/{id} loudness_normalization`
 - `POST /agents resource_key`
+- `POST /api-keys scope`
+- `POST /api-keys workspace_id`
 - `POST /metrics tazo_window_seconds`
+- `POST /personas background_voice`
+- `POST /personas interruption_instructions_enabled`
+- `POST /personas loudness_normalization`
 - `POST /personas resource_key`
+- `POST /review-projects manager_user_ids`
+- `POST /review-projects managers`
 - `POST /test-sets resource_key`
 - `POST /workspaces slug`
 
