@@ -69,6 +69,24 @@ pub enum VoiceName {
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct CreatePersonaRequest {
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub background_voice: Option<Option<serde_json::Map<String, serde_json::Value>>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub interruption_instructions_enabled: Option<Option<bool>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub loudness_normalization: Option<Option<bool>>,
     pub name: String,
     pub voice_name: String,
     pub language_code: String,
@@ -138,6 +156,24 @@ pub struct CreatePersonaRequest {
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct UpdatePersonaRequest {
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub background_voice: Option<Option<serde_json::Map<String, serde_json::Value>>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub interruption_instructions_enabled: Option<Option<bool>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub loudness_normalization: Option<Option<bool>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

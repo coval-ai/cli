@@ -2266,6 +2266,9 @@ async fn test_personas_background_sounds_update_accepts_custom_value() {
 fn newly_modeled_persona_fields() -> Value {
     json!({
         "background_sound_volume": 0.4,
+        "background_voice": {"voice_ids": ["marin"], "lines": ["Welcome"], "source": "room"},
+        "interruption_instructions_enabled": false,
+        "loudness_normalization": true,
         "voice_volume": 1.5,
         "voice_speed": 0.9,
         "hold_music_timeout_seconds": 45.0,
@@ -2320,15 +2323,18 @@ async fn test_personas_create_forwards_every_modeled_field() {
         assert_eq!(&body[key], expected, "field {key} must reach the API");
     }
 
-    let idle_fields = [
+    let nullable_fields = [
         "idle_checkin_seconds",
         "idle_checkin_texts",
         "idle_max_checkins_before_hangup",
+        "background_voice",
+        "interruption_instructions_enabled",
+        "loudness_normalization",
     ];
     for send_null in [false, true] {
         let mut input = json!({"name": "Caller", "voice_name": "marina", "language_code": "en-US"});
         if send_null {
-            for key in idle_fields {
+            for key in nullable_fields {
                 input[key] = Value::Null;
             }
         }
@@ -2340,7 +2346,7 @@ async fn test_personas_create_forwards_every_modeled_field() {
             .success();
 
         let body = capture.take();
-        for key in idle_fields {
+        for key in nullable_fields {
             assert_eq!(body.get(key), input.get(key), "unexpected value for {key}");
         }
     }
@@ -2412,6 +2418,9 @@ async fn test_personas_update_forwards_an_explicit_null_to_clear() {
                 "idle_checkin_seconds": null,
                 "idle_checkin_texts": null,
                 "idle_max_checkins_before_hangup": null,
+                "background_voice": null,
+                "interruption_instructions_enabled": null,
+                "loudness_normalization": null,
                 "silent_mode": null,
                 "multi_phone_config": null,
                 "initialization_parameters": null,
@@ -2436,6 +2445,9 @@ async fn test_personas_update_forwards_an_explicit_null_to_clear() {
         "idle_checkin_seconds",
         "idle_checkin_texts",
         "idle_max_checkins_before_hangup",
+        "background_voice",
+        "interruption_instructions_enabled",
+        "loudness_normalization",
         "silent_mode",
         "multi_phone_config",
         "initialization_parameters",
@@ -2486,6 +2498,9 @@ async fn test_personas_update_omits_unset_clearable_fields() {
         "idle_checkin_texts",
         "idle_max_checkins_before_hangup",
         "interruption_rate",
+        "background_voice",
+        "interruption_instructions_enabled",
+        "loudness_normalization",
         "tags",
     ] {
         assert!(body.get(key).is_none(), "unset {key} must be omitted");
@@ -2896,8 +2911,8 @@ async fn test_api_key_create_warning_agent_mode() {
 
     for input in [
         json!({}),
-        json!({"role": null, "workspace_ids": []}),
-        json!({"role": "ADMIN"}),
+        json!({"role": null, "workspace_ids": [], "scope": null, "workspace_id": null}),
+        json!({"role": "ADMIN", "scope": "WORKSPACE", "workspace_id": "01HX2000000000000000000001"}),
     ] {
         coval_with_api(&mock_server)
             .args([
@@ -2914,7 +2929,7 @@ async fn test_api_key_create_warning_agent_mode() {
             .success();
 
         let body = capture.take();
-        for key in ["role", "workspace_ids"] {
+        for key in ["role", "workspace_ids", "scope", "workspace_id"] {
             assert_eq!(body.get(key), input.get(key), "unexpected value for {key}");
         }
     }
@@ -5348,6 +5363,30 @@ async fn test_review_projects_create_forwards_every_modeled_field() {
     assert_eq!(body["project_rules"], json!(["rule-a", "rule-b"]));
     assert_eq!(body["blind_labeling_shown_metric_ids"], json!(["met1"]));
     assert_eq!(body["enforced_collaboration"], true);
+
+    for fields in [
+        json!({}),
+        json!({"managers": null, "manager_user_ids": null}),
+        json!({"managers": ["manager@example.com"]}),
+        json!({"manager_user_ids": ["usr456"]}),
+    ] {
+        let mut input = fields.as_object().unwrap().clone();
+        input.insert("display_name".into(), json!("Managed Project"));
+        input.insert("assignees".into(), json!(["alice@example.com"]));
+        input.insert("linked_simulation_ids".into(), json!(["sim1"]));
+        input.insert("linked_metric_ids".into(), json!(["met1"]));
+
+        coval_with_api(&mock_server)
+            .args(["review-projects", "create", "--input-json"])
+            .arg(Value::Object(input).to_string())
+            .assert()
+            .success();
+
+        let body = capture.take();
+        for key in ["managers", "manager_user_ids"] {
+            assert_eq!(body.get(key), fields.get(key), "unexpected value for {key}");
+        }
+    }
 }
 
 #[tokio::test]
@@ -6975,6 +7014,7 @@ async fn test_test_cases_create_forwards_top_level_script_turns() {
             json!({
                 "input_str": "scripted call",
                 "input_type": "SCRIPT",
+                "agent_response_wait_timeout_seconds": 0.0,
                 "script_turns": script_turns,
             })
             .to_string(),
@@ -6986,6 +7026,7 @@ async fn test_test_cases_create_forwards_top_level_script_turns() {
     let body = capture.take();
     assert_eq!(body["script_turns"], script_turns);
     assert_eq!(body["input_type"], "SCRIPT");
+    assert_eq!(body["agent_response_wait_timeout_seconds"], json!(0.0));
 }
 
 #[tokio::test]
@@ -7096,12 +7137,16 @@ async fn test_test_cases_update_distinguishes_absent_and_null_script_turns() {
         .arg("update")
         .arg("tc1")
         .arg("--input-json")
-        .arg(json!({"script_turns": Value::Null}).to_string())
+        .arg(json!({"script_turns": null, "agent_response_wait_timeout_seconds": null}).to_string())
         .assert()
         .success()
         .stderr(predicate::str::is_empty());
 
     let null_body = null_capture.take();
+    assert_eq!(
+        null_body.get("agent_response_wait_timeout_seconds"),
+        Some(&Value::Null)
+    );
     assert!(
         null_body.get("script_turns").is_some_and(Value::is_null),
         "explicit null must clear the turns: {null_body}"
@@ -7134,6 +7179,7 @@ async fn test_test_cases_update_distinguishes_absent_and_null_script_turns() {
         .stderr(predicate::str::is_empty());
 
     let absent_body = absent_capture.take();
+    assert_eq!(absent_body.get("agent_response_wait_timeout_seconds"), None);
     assert!(
         absent_body.get("script_turns").is_none(),
         "an unrelated update must not clear the turns: {absent_body}"

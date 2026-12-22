@@ -17,13 +17,13 @@ and update `reviewed_at`.
 
 | Metric | Value |
 | --- | ---: |
-| Reconciliation status | ACTION REQUIRED |
+| Reconciliation status | PASS |
 | Published operations | 229 |
 | First-class CLI operations | 131 |
-| Reviewed gaps | 97 |
+| Reviewed gaps | 98 |
 | Client operations | 155 |
-| Published request fields on covered operations | 502 |
-| Request fields modeled by the CLI | 486 |
+| Published request fields on covered operations | 504 |
+| Request fields modeled by the CLI | 498 |
 | Reviewed request-field gaps | 6 |
 | Published header and query parameters on covered operations | 197 |
 | Parameters the CLI can send | 144 |
@@ -39,7 +39,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published operations without CLI commands
 
-- `POST /clustering-runs/{run_id}/queryReplayMembers`
+- None.
 
 ## Reviewed gaps no longer present
 
@@ -63,8 +63,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## Coverage snapshot mismatches
 
-- `published_operations: recorded 228, current 229`
-- `published_request_fields: recorded 492, current 502`
+- None.
 
 ## Client-only operations
 
@@ -173,16 +172,7 @@ Catalog: https://api.coval.dev/v1/openapi
 
 ## New published request fields the CLI drops
 
-- `PATCH /personas/{id} background_voice`
-- `PATCH /personas/{id} interruption_instructions_enabled`
-- `PATCH /personas/{id} loudness_normalization`
-- `POST /api-keys scope`
-- `POST /api-keys workspace_id`
-- `POST /personas background_voice`
-- `POST /personas interruption_instructions_enabled`
-- `POST /personas loudness_normalization`
-- `POST /review-projects manager_user_ids`
-- `POST /review-projects managers`
+- None.
 
 ## Reviewed request-field gaps no longer present
 
@@ -199,19 +189,9 @@ Catalog: https://api.coval.dev/v1/openapi
 ## All current request-field gaps
 
 - `PATCH /metrics/{id} tazo_window_seconds`
-- `PATCH /personas/{id} background_voice`
-- `PATCH /personas/{id} interruption_instructions_enabled`
-- `PATCH /personas/{id} loudness_normalization`
 - `POST /agents resource_key`
-- `POST /api-keys scope`
-- `POST /api-keys workspace_id`
 - `POST /metrics tazo_window_seconds`
-- `POST /personas background_voice`
-- `POST /personas interruption_instructions_enabled`
-- `POST /personas loudness_normalization`
 - `POST /personas resource_key`
-- `POST /review-projects manager_user_ids`
-- `POST /review-projects managers`
 - `POST /test-sets resource_key`
 - `POST /workspaces slug`
 

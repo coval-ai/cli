@@ -107,6 +107,18 @@ impl std::fmt::Display for ApiKeyStatus {
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct CreateApiKeyRequest {
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scope: Option<Option<ApiKeyScope>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workspace_id: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -134,6 +146,13 @@ pub struct CreateApiKeyRequest {
 pub enum ApiKeyRole {
     Admin,
     Member,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum ApiKeyScope {
+    Organization,
+    Workspace,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
