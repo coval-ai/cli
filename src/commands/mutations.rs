@@ -57,7 +57,7 @@ pub struct CreateArgs {
     /// Parent agent ID (22-char ID)
     #[arg(long)]
     agent_id: String,
-    /// Mutation name, unique per agent (1-200 characters)
+    /// Display name (1-200 characters). Mutations on the same agent can share a name.
     #[arg(long)]
     name: Option<String>,
     /// Mutation description (max 2000 characters)
@@ -76,7 +76,7 @@ pub struct UpdateArgs {
     #[arg(long)]
     agent_id: String,
     mutation_id: String,
-    /// Mutation name, unique per agent (1-200 characters)
+    /// Display name (1-200 characters). Mutations on the same agent can share a name.
     #[arg(long)]
     name: Option<String>,
     /// Mutation description (max 2000 characters)
