@@ -11,11 +11,11 @@
 
 [snapshot]
 catalog_url = "https://api.coval.dev/v1/openapi"
-reviewed_at = "2026-12-14"
-published_operations = 228
+reviewed_at = "2026-12-22"
+published_operations = 229
 cli_supported_operations = 131
-published_request_fields = 492
-cli_modeled_request_fields = 486
+published_request_fields = 504
+cli_modeled_request_fields = 498
 published_parameters = 197
 cli_supported_parameters = 144
 
@@ -1084,3 +1084,8 @@ in = "query"
 name = "include"
 reason = "The reviewed_audit_admission expansion exposes a bounded human-review capability; dedicated audit-admission UX remains to be modeled under COVAL-2079."
 reviewed_at = "2026-11-24"
+
+[[known_gap]]
+operation = "POST /clustering-runs/{run_id}/queryReplayMembers"
+reason = "The read-only replay membership query needs explicit workspace and saved-run scoping, a cluster selector, and pagination within the clustering command family under COVAL-2079."
+reviewed_at = "2026-12-22"
