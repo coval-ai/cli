@@ -4,7 +4,7 @@ use anyhow::Result;
 use clap::Args;
 use serde_json::json;
 
-use crate::client::models::ListParams;
+use crate::client::auth::auth_url;
 use crate::client::CovalClient;
 use crate::config::{mask_api_key, Config};
 use crate::output::{emit_one, OutputContext};
@@ -15,7 +15,12 @@ pub struct LoginArgs {
     pub api_key: Option<String>,
 }
 
-pub async fn login(args: LoginArgs, ctx: &OutputContext) -> Result<()> {
+pub async fn login(
+    args: LoginArgs,
+    api_url: Option<&str>,
+    workspace: Option<&str>,
+    ctx: &OutputContext,
+) -> Result<()> {
     let api_key = if let Some(key) = args.api_key {
         key
     } else if ctx.agent {
@@ -28,69 +33,61 @@ pub async fn login(args: LoginArgs, ctx: &OutputContext) -> Result<()> {
         key.trim().to_string()
     };
 
-    if api_key.is_empty() {
+    if api_key.trim().is_empty() {
         anyhow::bail!("API key cannot be empty");
     }
 
-    let client = CovalClient::new(api_key.clone(), None);
-    let agents = client.agents().list(ListParams::default()).await;
-
-    match agents {
-        Ok(_) => {
-            let mut config = Config::load().unwrap_or_default();
-            config.api_key = Some(api_key);
-            config.save()?;
-
-            let path = Config::path();
-            if ctx.agent {
-                emit_one(
-                    ctx,
-                    "auth",
-                    "login",
-                    &json!({
-                        "authenticated": true,
-                        "config_path": path.display().to_string(),
-                    }),
-                );
-            } else {
-                println!("Authenticated successfully.");
-                println!("Credentials saved to {}", path.display());
-            }
-            Ok(())
-        }
-        Err(e) => {
-            anyhow::bail!("Authentication failed: {e}")
-        }
+    let mut config = Config::load().map_err(|_| {
+        anyhow::anyhow!(
+            "Could not read CLI configuration. Check `coval config path` before logging in."
+        )
+    })?;
+    let url = auth_url(api_url)?;
+    let origin = url.origin().ascii_serialization();
+    CovalClient::check_access(&api_key, url, workspace).await?;
+    if api_url.is_some() && api_url != config.api_url.as_deref() {
+        config.api_url = Some(origin.clone());
     }
+    config.api_key = Some(api_key);
+    config.save()?;
+
+    let path = Config::path();
+    if ctx.agent {
+        emit_one(
+            ctx,
+            "auth",
+            "login",
+            &json!({
+                "authenticated": true,
+                "api_url": origin,
+                "config_path": path.display().to_string(),
+            }),
+        );
+    } else {
+        println!("Authenticated with {origin}.");
+        println!("Credentials saved to {}", path.display());
+    }
+    Ok(())
 }
 
-pub fn whoami(api_key: Option<&String>, ctx: &OutputContext) {
-    if let Some(key) = api_key {
-        let masked = mask_api_key(key);
-        if ctx.agent {
-            emit_one(
-                ctx,
-                "auth",
-                "whoami",
-                &json!({
-                    "authenticated": true,
-                    "api_key": masked,
-                }),
-            );
-        } else {
-            println!("Authenticated with API key: {masked}");
-        }
-    } else if ctx.agent {
+pub fn whoami(api_key: Option<&str>, ctx: &OutputContext) {
+    let masked = api_key
+        .filter(|key| !key.trim().is_empty())
+        .map(mask_api_key);
+    if ctx.agent {
         emit_one(
             ctx,
             "auth",
             "whoami",
             &json!({
-                "authenticated": false,
-                "api_key": null,
+                "configured": masked.is_some(),
+                "authenticated": masked.is_none().then_some(false),
+                "api_key": masked,
             }),
         );
+    } else if let Some(masked) = masked {
+        println!("API key configured: {masked} (not verified). Run `coval agent doctor` to check access.");
     } else {
-        println!("Not authenticated. Run `coval login` to authenticate.");
+        println!("No API key configured. Run `coval login` to authenticate.");
     }
 }

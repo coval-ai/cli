@@ -52,12 +52,16 @@ coval runs get <run_id>
 coval simulated-conversations list --run-id <run_id>
 ```
 
+The access check reads one page of up to one agent and requires `agents:read`.
+For a key restricted to other operations, set `COVAL_API_KEY` and run your intended command directly.
+
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `coval login` | Authenticate with Coval |
-| `coval whoami` | Show current authentication |
+| `coval login` | Check access and save the key for the selected API origin |
+| `coval whoami` | Show local key configuration without verifying access |
+| `coval agent doctor` | Check access to the agents API in the selected workspace |
 | `coval agents` | Manage AI agent configurations |
 | `coval runs` | Launch and manage evaluation runs |
 | `coval simulated-conversations` | View individual conversations produced by simulation runs |
