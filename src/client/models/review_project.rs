@@ -70,6 +70,18 @@ pub enum BatchAllocationOrder {
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct CreateReviewProjectRequest {
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub managers: Option<Option<Vec<String>>>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub manager_user_ids: Option<Option<Vec<String>>>,
     pub display_name: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub assignees: Vec<String>,

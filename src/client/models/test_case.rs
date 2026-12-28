@@ -38,6 +38,12 @@ pub struct TestCase {
 pub struct CreateTestCaseRequest {
     pub input_str: String,
     pub test_set_id: String,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub agent_response_wait_timeout_seconds: Option<Option<f64>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expected_behaviors: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -65,6 +71,12 @@ pub struct UpdateTestCaseRequest {
     pub input_str: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub test_set_id: Option<String>,
+    #[serde(
+        default,
+        deserialize_with = "super::explicit_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub agent_response_wait_timeout_seconds: Option<Option<f64>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expected_behaviors: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
