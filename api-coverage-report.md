@@ -18,9 +18,9 @@ and update `reviewed_at`.
 | Metric | Value |
 | --- | ---: |
 | Reconciliation status | PASS |
-| Published operations | 229 |
+| Published operations | 230 |
 | First-class CLI operations | 131 |
-| Reviewed gaps | 98 |
+| Reviewed gaps | 99 |
 | Client operations | 155 |
 | Published request fields on covered operations | 504 |
 | Request fields modeled by the CLI | 498 |
@@ -135,6 +135,7 @@ Catalog: https://api.coval.dev/v1/openapi
 - `POST /agents/{agent_id}/versions/{version_id}/revert`
 - `POST /alerts`
 - `POST /alerts/{alert_id}/test-evaluate`
+- `POST /api-keys/revoke`
 - `POST /audio:upload`
 - `POST /clustering-runs/{run_id}/queryReplay`
 - `POST /clustering-runs/{run_id}/queryReplayMembers`
