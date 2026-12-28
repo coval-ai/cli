@@ -117,16 +117,27 @@ async fn diagnosis_distinguishes_rejection_scope_and_unavailable_api() {
             json!(false),
         ),
         (
-            ResponseTemplate::new(403)
-                .set_body_json(json!({"error": {"code":"PERMISSION_DENIED", "message":KEY}})),
+            ResponseTemplate::new(403).set_body_json(json!({
+                "error": {"code":"PERMISSION_DENIED", "message":KEY,
+                    "details":[{"field":"permissions","description":KEY}]}
+            })),
             2,
             "permission_denied",
             Value::Null,
         ),
         (
+            ResponseTemplate::new(403).set_body_json(json!({
+                "error": {"code":"PERMISSION_DENIED", "message":KEY,
+                    "details":[{"field":"X-API-Key","description":KEY}]}
+            })),
+            2,
+            "request_blocked",
+            Value::Null,
+        ),
+        (
             ResponseTemplate::new(403).set_body_string("<html>Forbidden</html>"),
             2,
-            "permission_denied",
+            "request_blocked",
             Value::Null,
         ),
         (
@@ -168,6 +179,12 @@ async fn diagnosis_distinguishes_rejection_scope_and_unavailable_api() {
         );
         assert_eq!(login["ok"], false);
         assert_eq!(login["error"]["code"], code);
+        for result in [&login["error"], &doctor["warnings"][0]] {
+            assert_eq!(
+                result["message"].as_str().unwrap().contains("agents:read"),
+                code == "permission_denied"
+            );
+        }
         assert_eq!(std::fs::read_to_string(&config_path).unwrap(), saved);
     }
 }
@@ -186,7 +203,7 @@ async fn login_verifies_the_selected_workspace_and_saves_the_key_with_its_origin
             "--workspace",
             "fixture",
             "--api-url",
-            &server.uri(),
+            &format!("{}/v1/", server.uri()),
             "login",
             "--api-key",
             KEY,
@@ -218,6 +235,11 @@ async fn probe_does_not_follow_redirects_or_echo_url_credentials() {
             false,
         ),
         (format!("invalid-{KEY}"), "validation_error", false),
+        (
+            format!("{}/other/{KEY}", other.uri()),
+            "validation_error",
+            false,
+        ),
     ] {
         let value = output(
             command(&home)

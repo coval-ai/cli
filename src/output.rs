@@ -126,6 +126,7 @@ impl AgentError {
                 ApiError::NotFound { resource } => Self::new("not_found", resource),
                 ApiError::InvalidArgument { message, .. } => Self::new("validation_error", message),
                 ApiError::PermissionDenied { message } => Self::new("permission_denied", message),
+                ApiError::RequestBlocked { message } => Self::new("request_blocked", message),
                 ApiError::Internal { message } => Self::new("server_error", message),
                 ApiError::Network(network_error) => {
                     Self::new("network_error", network_error.to_string()).retryable(true)
