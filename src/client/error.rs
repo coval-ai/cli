@@ -20,6 +20,9 @@ pub enum ApiError {
     #[error("Permission denied: {message}")]
     PermissionDenied { message: String },
 
+    #[error("{message}")]
+    RequestBlocked { message: String },
+
     #[error("Server error: {message}")]
     Internal { message: String },
 
@@ -57,7 +60,9 @@ impl ApiError {
     #[allow(dead_code)]
     pub fn exit_code(&self) -> i32 {
         match self {
-            Self::Unauthenticated { .. } | Self::PermissionDenied { .. } => 2,
+            Self::Unauthenticated { .. }
+            | Self::PermissionDenied { .. }
+            | Self::RequestBlocked { .. } => 2,
             Self::NotFound { .. } => 3,
             Self::InvalidArgument { .. } => 4,
             Self::Network(_) => 5,

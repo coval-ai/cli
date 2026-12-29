@@ -4,17 +4,19 @@ use serde::Serialize;
 use std::path::PathBuf;
 
 use crate::agent_discovery;
-use crate::client::models::ListParams;
-use crate::client::{CovalClient, DEFAULT_BASE_URL};
+use crate::client::auth::auth_url;
+use crate::client::error::ApiError;
+use crate::client::CovalClient;
 use crate::config::Config;
 use crate::output::{
-    emit_one, emit_one_with_warnings, emit_one_with_warnings_and_actions, AgentWarning, NextAction,
-    OutputContext,
+    emit_one, emit_one_with_warnings, emit_one_with_warnings_and_actions, AgentError, AgentWarning,
+    NextAction, OutputContext,
 };
 use crate::skills;
 
 #[derive(Subcommand)]
 pub enum AgentCommands {
+    #[command(about = "Check configuration and access to the agents API")]
     Doctor,
     Manifest,
     Skills {
@@ -85,7 +87,8 @@ struct ConfigReport {
 
 #[derive(Debug, Serialize)]
 struct AuthReport {
-    authenticated: bool,
+    configured: bool,
+    authenticated: Option<bool>,
     source: &'static str,
 }
 
@@ -115,11 +118,20 @@ pub async fn execute(
     api_key_source: &'static str,
     api_url: Option<&str>,
     api_url_source: &'static str,
+    workspace: Option<&str>,
     ctx: &OutputContext,
 ) -> Result<()> {
     match command {
         AgentCommands::Doctor => {
-            doctor(api_key, api_key_source, api_url, api_url_source, ctx).await
+            doctor(
+                api_key,
+                api_key_source,
+                api_url,
+                api_url_source,
+                workspace,
+                ctx,
+            )
+            .await
         }
         AgentCommands::Manifest => {
             let manifest = agent_discovery::manifest();
@@ -142,46 +154,41 @@ async fn doctor(
     api_key_source: &'static str,
     api_url: Option<&str>,
     api_url_source: &'static str,
+    workspace: Option<&str>,
     ctx: &OutputContext,
 ) -> Result<()> {
     let config_path = Config::path();
     let mut warnings = Vec::new();
-    let connectivity = if let Some(key) = api_key {
-        let client = CovalClient::new(key.to_string(), api_url);
-        match client
-            .agents()
-            .list(ListParams {
-                page_size: Some(1),
-                ..Default::default()
-            })
-            .await
-        {
-            Ok(_) => ConnectivityReport {
-                checked: true,
-                ok: Some(true),
-                message: None,
-            },
-            Err(err) => {
-                warnings.push(AgentWarning::new(
-                    "api_connectivity_failed",
-                    "API connectivity check failed.",
-                ));
-                ConnectivityReport {
-                    checked: true,
-                    ok: Some(false),
-                    message: Some(err.to_string()),
-                }
-            }
+    let key = api_key.filter(|key| !key.trim().is_empty());
+    let target = auth_url(api_url);
+    let url = target
+        .as_ref()
+        .map(|url| url.origin().ascii_serialization())
+        .unwrap_or_else(|_| "(invalid)".into());
+    let result = match (key, target) {
+        (None, _) => None,
+        (Some(_), Err(error)) => Some(Err(error)),
+        (Some(key), Ok(target)) => Some(CovalClient::check_access(key, target, workspace).await),
+    };
+    let (authenticated, ok, message) = match result {
+        Some(Ok(())) => (Some(true), Some(true), None),
+        Some(Err(err)) => {
+            let authenticated = matches!(err, ApiError::Unauthenticated { .. }).then_some(false);
+            let ok = (!matches!(err, ApiError::InvalidArgument { .. })).then_some(false);
+            let error = AgentError::from_anyhow(&err.into());
+            warnings.push(AgentWarning {
+                code: error.code,
+                message: error.message.clone(),
+                remedy: error.remedy,
+            });
+            (authenticated, ok, Some(error.message))
         }
-    } else {
-        warnings.push(AgentWarning::new(
-            "not_authenticated",
-            "No API key was found; API connectivity was not checked.",
-        ));
-        ConnectivityReport {
-            checked: false,
-            ok: None,
-            message: None,
+        None => {
+            warnings.push(AgentWarning::new(
+                "not_authenticated",
+                "No API key was found. API connectivity was not checked.",
+            ));
+            (Some(false), None, None)
         }
     };
 
@@ -193,13 +200,18 @@ async fn doctor(
             exists: config_path.exists(),
         },
         auth: AuthReport {
-            authenticated: api_key.is_some(),
+            configured: key.is_some(),
+            authenticated,
             source: api_key_source,
         },
         api: ApiReport {
-            url: api_url.unwrap_or(DEFAULT_BASE_URL).to_string(),
+            url,
             source: api_url_source,
-            connectivity,
+            connectivity: ConnectivityReport {
+                checked: ok.is_some(),
+                ok,
+                message,
+            },
         },
         skills: SkillsReport {
             implemented: true,

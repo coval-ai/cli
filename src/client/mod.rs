@@ -1,3 +1,4 @@
+pub mod auth;
 pub mod error;
 pub mod models;
 
@@ -28,22 +29,24 @@ impl CovalClient {
             .and_then(|u| Url::parse(u).ok())
             .unwrap_or_else(|| Url::parse(DEFAULT_BASE_URL).unwrap());
 
-        let mut headers = HeaderMap::new();
-        headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
-
-        let http = Client::builder()
-            .user_agent(USER_AGENT)
-            .default_headers(headers)
-            .timeout(std::time::Duration::from_secs(30))
-            .build()
-            .expect("Failed to create HTTP client");
-
         Self {
-            http,
+            http: Self::http_builder()
+                .build()
+                .expect("Failed to create HTTP client"),
             base_url,
             api_key,
             workspace_id: None,
         }
+    }
+
+    fn http_builder() -> reqwest::ClientBuilder {
+        let mut headers = HeaderMap::new();
+        headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
+
+        Client::builder()
+            .user_agent(USER_AGENT)
+            .default_headers(headers)
+            .timeout(std::time::Duration::from_secs(30))
     }
 
     /// Scope every request to `workspace_id`. Without one, the API uses the

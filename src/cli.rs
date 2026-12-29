@@ -16,10 +16,10 @@ pub struct Cli {
     #[arg(long, global = true, default_value = "table", value_enum)]
     pub format: OutputFormat,
 
-    #[arg(long, global = true, env = "COVAL_API_KEY")]
+    #[arg(long, global = true, env = "COVAL_API_KEY", hide_env_values = true)]
     pub api_key: Option<String>,
 
-    #[arg(long, global = true, env = "COVAL_API_URL")]
+    #[arg(long, global = true, env = "COVAL_API_URL", hide_env_values = true)]
     pub api_url: Option<String>,
 
     /// Workspace ID to scope requests to (default: the organization's default workspace)
@@ -42,7 +42,9 @@ pub enum Commands {
         #[command(subcommand)]
         command: commands::agent::AgentCommands,
     },
+    #[command(about = "Check API access and save an API key")]
     Login(commands::auth::LoginArgs),
+    #[command(about = "Show local key configuration without verifying access")]
     Whoami,
     Config {
         #[command(subcommand)]
@@ -279,13 +281,16 @@ pub async fn run(cli: Cli, ctx: &OutputContext) -> anyhow::Result<()> {
                 api_key_source,
                 api_url.as_deref(),
                 api_url_source,
+                workspace_id.as_deref(),
                 ctx,
             )
             .await
         }
-        Commands::Login(args) => commands::auth::login(args, ctx).await,
+        Commands::Login(args) => {
+            commands::auth::login(args, api_url.as_deref(), workspace_id.as_deref(), ctx).await
+        }
         Commands::Whoami => {
-            commands::auth::whoami(api_key.as_ref(), ctx);
+            commands::auth::whoami(api_key.as_deref(), ctx);
             Ok(())
         }
         Commands::Config { command } => commands::config::execute(command, ctx),
