@@ -124,7 +124,7 @@ jobs:
   switchboard_gate:
     name: Switchboard Gate
     needs: [check, build]
-    if: always()
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
