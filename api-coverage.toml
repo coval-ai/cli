@@ -11,8 +11,8 @@
 
 [snapshot]
 catalog_url = "https://api.coval.dev/v1/openapi"
-reviewed_at = "2026-12-22"
-published_operations = 229
+reviewed_at = "2026-12-28"
+published_operations = 230
 cli_supported_operations = 131
 published_request_fields = 504
 cli_modeled_request_fields = 498
@@ -1089,3 +1089,8 @@ reviewed_at = "2026-11-24"
 operation = "POST /clustering-runs/{run_id}/queryReplayMembers"
 reason = "The read-only replay membership query needs explicit workspace and saved-run scoping, a cluster selector, and pagination within the clustering command family under COVAL-2079."
 reviewed_at = "2026-12-22"
+
+[[known_gap]]
+operation = "POST /api-keys/revoke"
+reason = "Self-revocation permanently disables the selected authentication key and can leave the outcome uncertain. A dedicated command needs an explicit confirmation flow and must avoid retrying when revocation cannot be confirmed under COVAL-2079."
+reviewed_at = "2026-12-28"
